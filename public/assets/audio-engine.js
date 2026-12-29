@@ -309,7 +309,8 @@ export class DialRenderer {
 
     const cx = s / 2;
     const cy = s / 2;
-    const r = s * 0.36;
+    const compact = s < 320;
+    const r = s * (compact ? 0.31 : 0.35);
 
     const isAcousticOnly = this.mode === 'reduced-acoustic';
 
@@ -342,10 +343,10 @@ export class DialRenderer {
 
     // Axes
     ctx.beginPath();
-    ctx.moveTo(cx - r - 12, cy);
-    ctx.lineTo(cx + r + 12, cy);
-    ctx.moveTo(cx, cy - r - 12);
-    ctx.lineTo(cx, cy + r + 12);
+    ctx.moveTo(cx - r - 10, cy);
+    ctx.lineTo(cx + r + 10, cy);
+    ctx.moveTo(cx, cy - r - 10);
+    ctx.lineTo(cx, cy + r + 10);
     ctx.strokeStyle = tok.rule;
     ctx.lineWidth = 1.5;
     ctx.stroke();
@@ -366,7 +367,7 @@ export class DialRenderer {
 
     // Explicit axis labels (truthfully switched in Reduced Acoustic Mode)
     ctx.fillStyle = tok.ink;
-    ctx.font = '700 11px "IBM Plex Mono", ui-monospace, monospace';
+    ctx.font = `700 ${compact ? 10 : 11}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
@@ -375,15 +376,15 @@ export class DialRenderer {
     const leftLabel = isAcousticOnly ? 'STEADY' : 'UNPLEASANT';
     const rightLabel = isAcousticOnly ? 'WIDE PITCH' : 'PLEASANT';
 
-    ctx.fillText(topLabel, cx, cy - r - 24);
-    ctx.fillText(bottomLabel, cx, cy + r + 24);
+    ctx.fillText(topLabel, cx, Math.max(14, cy - r - 22));
+    ctx.fillText(bottomLabel, cx, Math.min(s - 14, cy + r + 22));
 
     ctx.save();
-    ctx.font = '700 10.5px "IBM Plex Mono", ui-monospace, monospace';
+    ctx.font = `700 ${compact ? 9.5 : 10.5}px "IBM Plex Mono", ui-monospace, monospace`;
     ctx.textAlign = 'left';
-    ctx.fillText(leftLabel, 8, cy - 14);
+    ctx.fillText(leftLabel, 6, cy - (compact ? 15 : 14));
     ctx.textAlign = 'right';
-    ctx.fillText(rightLabel, s - 8, cy - 14);
+    ctx.fillText(rightLabel, s - 6, cy - (compact ? 15 : 14));
     ctx.restore();
 
     // Center "near neutral / baseline" hint

@@ -286,6 +286,25 @@ function setAnalysisMode(mode, triggerLoad = true) {
   smoother.reset();
   dial.setState({ current: null, trail: [], status: 'ready' });
   state.lastHopTime = -999;
+  setSignalBadge('ready');
+  els.quadrantPill.textContent = 'Waiting for playback';
+  els.axisXVal.textContent = '--';
+  els.axisYVal.textContent = '--';
+  updateMeterBar(els.axisXBar, null);
+  updateMeterBar(els.axisYBar, null);
+  els.metricRms.textContent = '--';
+  els.metricVad.textContent = '--';
+  els.metricF0.textContent = '--';
+  els.metricProvider.textContent = mode === 'sample-trace'
+    ? 'Precomputed'
+    : mode === 'reduced-acoustic'
+      ? 'Worker DSP'
+      : state.modelLoaded
+        ? String(state.modelProvider || 'WASM').toUpperCase()
+        : 'On demand';
+  els.metricClasses.textContent = mode === 'reduced-acoustic'
+    ? 'Valence omitted in acoustic-only mode (no pitch/loudness guesswork).'
+    : 'Top classes: press Play';
   updateTruthStrip();
 
   if (mode === 'live-model' && !state.modelLoaded && triggerLoad) {
@@ -662,6 +681,21 @@ async function init() {
       const peaks = state.localFile ? state.localWaveformPeaks : (state.activeClip?.waveformPeaks || []);
       drawWaveform(els.waveformCanvas, peaks, t / dur, 0);
       els.timeCurrent.textContent = formatTime(t);
+      if (state.analysisMode === 'sample-trace' && state.activeClip) {
+        const tMs = t * 1000;
+        let best = state.activeClip.sampleTrace[0];
+        for (const pt of state.activeClip.sampleTrace) {
+          if (pt.tMs <= tMs + 150) best = pt;
+        }
+        if (best) updateReadout(best);
+      } else {
+        setSignalBadge('ready', 'Seeked: press Play');
+        els.quadrantPill.textContent = 'Seeked: press Play to rebuild window';
+        els.axisXVal.textContent = '--';
+        els.axisYVal.textContent = '--';
+        updateMeterBar(els.axisXBar, null);
+        updateMeterBar(els.axisYBar, null);
+      }
     }
   });
 

@@ -611,8 +611,8 @@ button, input, select { font: inherit; }
 
 .snapshot {
   position: relative;
-  height: 178px;
-  padding: 12px 16px;
+  height: 186px;
+  padding: 36px 16px 12px;
   background: var(--fig-stage);
   border-bottom: 1px solid var(--rule);
   display: flex;
@@ -1462,6 +1462,8 @@ button, input, select { font: inherit; }
 .axis-meter-head {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
   font-size: 13px;
   font-weight: 650;
   margin-bottom: 4px;
@@ -1469,6 +1471,8 @@ button, input, select { font: inherit; }
 .axis-meter-val {
   font-family: var(--mono);
   color: var(--accent);
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 
 .meter-bar {
