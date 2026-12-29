@@ -1,7 +1,14 @@
 node_modules/
 .env
 .env.*
+.firebaserc
+firebase-applet-config.json
+service-account*.json
+*.pem
+*.key
 .DS_Store
 *.log
 .cache/
 tmp/
+.vscode/
+.idea/

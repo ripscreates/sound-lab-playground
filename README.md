@@ -22,6 +22,7 @@ An interactive, browser-local playground exploring vocal affect estimation, acou
 - No microphone capture.
 - No audio upload, transcript generation, or server-side feature extraction for local files.
 - No persistent storage of visitor responses, clip choices, or filenames.
+- **Network transparency:** `Sample trace` and `Reduced acoustic` modes make zero third-party network requests. Only if a visitor explicitly switches to `Live browser model` does the background Web Worker fetch the Transformers.js runtime from `cdn.jsdelivr.net` and quantized Apache-2.0 ONNX weights from `huggingface.co` (download-only, cached locally in the browser Cache API; zero audio leaves the browser).
 - Persistent plain-language caveat visible on the main screen: model estimates reflect audible vocal expression, not true internal feelings, honesty, intent, or mental health.
 
 ## Local preview & static export
