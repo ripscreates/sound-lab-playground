@@ -1,0 +1,13 @@
+{
+  "name": "sound-lab-playground",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Research4Humans Sound Lab Playground: Vocal Affect Dial and bold stick-figure vocal perception demos",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/assets/sound-lab.js && node --check public/assets/audio-engine.js && node --check public/assets/affect-worker.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
